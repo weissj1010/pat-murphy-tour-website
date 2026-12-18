@@ -346,7 +346,7 @@ input,select{font:500 16px Inter,sans-serif}
 .mx-kick{margin:0;font:800 15px Inter,system-ui,sans-serif;letter-spacing:.22em;color:#FFC52F;text-transform:uppercase}
 .mx-h2{margin:10px 0 0;font:400 76px/0.95 Anton,Impact,sans-serif;color:#fff;text-transform:uppercase}
 .mx-lede{margin:16px 0 0;max-width:640px;font:500 18px/1.55 Inter,system-ui,sans-serif;color:#C9D6E8}
-.mx-grid{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mx-grid{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .mx-card{background:#10284B;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .mx-img{position:relative;background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
 .mx-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -369,6 +369,18 @@ input,select{font:500 16px Inter,sans-serif}
 .mx-add{flex:1;min-height:48px;border:0;border-radius:6px;background:#FFC52F;color:#0A1C36;font:800 14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .mx-add:hover{background:#fff}
 .mx-err{min-height:18px;margin:-4px 0 0;font:600 13px Inter,sans-serif;color:#FFC52F}
+.mx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.mx-logo{width:190px;height:auto;flex:none}
+.mx-wi{margin-top:28px;display:flex;gap:16px;align-items:flex-start;background:#FFC52F;color:#0A1C36;border-radius:10px;padding:18px 22px}
+.mx-wi svg{width:28px;height:28px;flex:none;margin-top:2px}
+.mx-wi strong{display:block;font:400 28px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.mx-wi span{display:block;margin-top:6px;font:600 16px/1.45 Inter,sans-serif}
+.mx-views{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.mx-view{height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(10,28,54,.75);color:#fff;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.mx-view[aria-pressed="true"]{background:#FFC52F;color:#0A1C36}
+.mx-f .mx-check{display:flex;gap:12px;align-items:flex-start;background:#10284B;border:2px solid #FFC52F;border-radius:8px;padding:14px;text-transform:none!important;letter-spacing:0!important;font:600 14px/1.45 Inter,sans-serif!important;color:#fff!important;margin:0!important;cursor:pointer}
+.mx-check input{width:22px!important;height:22px!important;flex:none;margin:1px 0 0;accent-color:#FFC52F}
+.mx-m .mx-logo{width:110px}.mx-m .mx-wi strong{font-size:22px}.mx-m .mx-wi span{font-size:14px}
 .mx-note{margin-top:28px;font:500 14px/1.6 Inter,sans-serif;color:#9FB0C8}
 .mx-m .mx-h2{font-size:46px}.mx-m .mx-lede{font-size:16px}.mx-m .mx-kick{font-size:13px}
 .mx-m .mx-grid{grid-template-columns:1fr;gap:16px;margin-top:28px}
@@ -413,31 +425,37 @@ input,select{font:500 16px Inter,sans-serif}
 <script>
 (function(){
   // Set real prices here before launch. null shows as $XX.
-  var PRICE = { guy:null, girl:null, tee3:null, tee4:null };
+  var PRICE = { pancake:null, murphtee:null, hoodie:null };
   var STOPS = [
     ['Kenosha','Thu, Jan 14'],['Brookfield','Fri, Jan 15'],['Madison','Sat, Jan 16'],['Ripon','Sun, Jan 17'],
     ['Wausau','Mon, Jan 18'],['Green Bay','Tue, Jan 19'],['Rhinelander','Wed, Jan 20'],['Platteville','Tue, Jan 26'],
     ['Whitewater','Wed, Jan 27'],['La Crosse','Thu, Jan 28'],['Eau Claire','Fri, Jan 29'],['Cable','Sat, Jan 30'],['Milwaukee','Sun, Jan 31']];
-  var TEE = '<svg viewBox="0 0 1000 1000" aria-hidden="true"><path fill="#C3CDDA" d="M380 118c22 46 66 74 120 74s98-28 120-74l196 78c22 9 39 26 48 48l92 222-150 62-58-118v478c0 20-14 36-34 38-140 14-288 14-428 0-20-2-34-18-34-38V410l-58 118L44 466l92-222c9-22 26-39 48-48z"/><path fill="none" stroke="#AEB9C8" stroke-width="10" d="M380 118c22 46 66 74 120 74s98-28 120-74"/></svg>';
   var P = [
-    {id:'guy',  name:"I'm a Pat Murphy Guy. Tee", meta:'Unisex fit · Navy', img:'images/merch-guy.jpg', sizes:['S','M','L','XL','2XL','3XL']},
-    {id:'girl', name:"I'm a Pat Murphy Girl. Tee", meta:"Women's fit · Navy", img:'images/merch-girl.jpg', sizes:['XS','S','M','L','XL','2XL']},
-    {id:'tee3', name:'Tour Tee 03', meta:'Design coming soon', img:null, sizes:['S','M','L','XL','2XL','3XL']},
-    {id:'tee4', name:'Tour Tee 04', meta:'Design coming soon', img:null, sizes:['S','M','L','XL','2XL','3XL']}
+    {id:'pancake', name:'Pancake Pocket Tee', meta:'Cream · Pocket print front, full back', sizes:['S','M','L','XL','2XL','3XL'],
+     views:[['Back','images/merch-pancake-back.jpg'],['Front','images/merch-pancake-front.jpg']]},
+    {id:'murphtee', name:'MURPH Photo Tee', meta:'Black · Tour dates on the back', sizes:['S','M','L','XL','2XL','3XL'],
+     views:[['Front & back','images/merch-murph-tee.jpg']]},
+    {id:'hoodie', name:'MURPH Hoodie', meta:'Black · Tour logo on the back', sizes:['S','M','L','XL','2XL','3XL'],
+     views:[['Front & back','images/merch-hoodie.jpg']]}
   ];
   var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
   function money(v){ return v == null ? '$XX' : '$' + v.toFixed(2).replace(/\.00$/, ''); }
-  function art(p){ return p.img ? '<img src="'+p.img+'" alt="'+p.name.replace(/"/g,'&quot;')+'">' : TEE; }
+  function art(p, v){ var x = p.views[v || 0]; return '<img src="'+x[1]+'" alt="'+p.name.replace(/"/g,'&quot;')+', '+x[0].toLowerCase()+'">'; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   function section(mob){
     var h = '<div class="mx-wrap'+(mob?' mx-m':'')+'">'
-      + '<p class="mx-kick">Tour Merch</p><h2 class="mx-h2">Pre-Order Your Shirt</h2>'
-      + '<p class="mx-lede">Reserve your tour shirt now and pick it up at your show. Pick your size, add it to your pre-order, and choose your tour stop.</p>'
+      + '<div class="mx-head"><div><p class="mx-kick">Tour Merch</p><h2 class="mx-h2">Pre-Order Your Gear</h2>'
+      + '<p class="mx-lede">Reserve your tour merch now and pick it up at your show. Pick your size, add it to your pre-order, and choose your tour stop.</p></div>'
+      + '<img class="mx-logo" src="images/merch-pancake-logo.png" alt=""></div>'
+      + '<div class="mx-wi" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>'
+      + '<div><strong>Wisconsin pickup only. No shipping.</strong><span>Pre-orders are for in-person pickup at a Wisconsin tour stop. We can\'t take orders from outside Wisconsin or ship anywhere.</span></div></div>'
       + '<div class="mx-grid">';
     P.forEach(function(p){
       h += '<div class="mx-card" data-p="'+p.id+'">'
-        + '<div class="mx-img">'+art(p)+(p.img?'':'<span class="mx-soon">Design<br>coming soon</span>')+'<span class="mx-tag">Pre-order</span></div>'
+        + '<div class="mx-img">'+art(p)+'<span class="mx-tag">Pre-order</span>'
+        + (p.views.length > 1 ? '<div class="mx-views">' + p.views.map(function(v, k){ return '<button type="button" class="mx-view" aria-pressed="'+(k?'false':'true')+'" data-v="'+k+'">'+v[0]+'</button>'; }).join('') + '</div>' : '')
+        + '</div>'
         + '<div class="mx-body"><div><h3 class="mx-name">'+p.name+'</h3><p class="mx-meta">'+p.meta+'</p></div>'
         + '<div class="mx-price">'+money(PRICE[p.id])+'</div>'
         + '<div><div class="mx-lbl">Size</div><div class="mx-sizes">'
@@ -454,7 +472,11 @@ input,select{font:500 16px Inter,sans-serif}
   document.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
     var card = b.closest('.mx-card');
-    if (card && b.classList.contains('mx-size')){
+    if (card && b.classList.contains('mx-view')){
+      var pv = byId[card.dataset.p], k = +b.dataset.v;
+      card.querySelector('.mx-img img').outerHTML = art(pv, k);
+      card.querySelectorAll('.mx-view').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    } else if (card && b.classList.contains('mx-size')){
       card.querySelectorAll('.mx-size').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       card.querySelector('.mx-err').textContent = '';
     } else if (card && b.dataset.q){
@@ -498,11 +520,14 @@ input,select{font:500 16px Inter,sans-serif}
       + '<div><label for="mxName">Full name</label><input id="mxName" autocomplete="name" required></div>'
       + '<div><label for="mxEmail">Email</label><input id="mxEmail" type="email" autocomplete="email" required></div>'
       + '<div><label for="mxPhone">Phone</label><input id="mxPhone" type="tel" autocomplete="tel"></div>'
+      + '<div><label for="mxZip">Wisconsin ZIP code</label><input id="mxZip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></div>'
       + '<div><label for="mxStop">Pick up at</label><select id="mxStop" required><option value="">Choose your show</option>'
       + STOPS.map(function(s){ return '<option value="'+s[0]+'|'+s[1]+'">'+s[0]+' · '+s[1]+'</option>'; }).join('')
-      + '</select></div><p class="mx-err" id="mxErr" aria-live="polite"></p>'
+      + '</select></div>'
+      + '<label class="mx-check"><input type="checkbox" id="mxWi" required><span>I live in Wisconsin and will pick up my order in person at the show I chose. I understand nothing ships.</span></label>'
+      + '<p class="mx-err" id="mxErr" aria-live="polite"></p>'
       + '<button class="mx-go" type="submit">Place Pre-Order</button>'
-      + '<p class="mx-fine">Your shirt will be held under your name at the merch table.</p></form>';
+      + '<p class="mx-fine">Your order will be held under your name at the merch table. Wisconsin pickup only.</p></form>';
     body.innerHTML = h;
     var f = document.getElementById('mxForm'); f.addEventListener('submit', submit);
     f.addEventListener('input', function(){ document.getElementById('mxErr').textContent = ''; });
@@ -510,13 +535,17 @@ input,select{font:500 16px Inter,sans-serif}
   function submit(e){
     e.preventDefault();
     var n = document.getElementById('mxName').value.trim(), em = document.getElementById('mxEmail').value.trim(), st = document.getElementById('mxStop').value;
-    var err = !n ? 'Add your name.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? 'Add a valid email.' : !st ? 'Choose the show where you\'ll pick it up.' : '';
+    var zip = document.getElementById('mxZip').value.trim(), wi = document.getElementById('mxWi').checked, z = +zip;
+    var err = !n ? 'Add your name.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? 'Add a valid email.'
+      : !/^\d{5}$/.test(zip) ? 'Add your 5-digit ZIP code.'
+      : !(z >= 53001 && z <= 54990) ? 'Sorry, pre-orders are only open to Wisconsin residents. That ZIP code is outside Wisconsin.'
+      : !st ? 'Choose the show where you\'ll pick it up.' : !wi ? 'Check the box to confirm in-person pickup in Wisconsin.' : '';
     document.getElementById('mxErr').textContent = err; if (err) return;
     var stop = st.split('|'), num = 'PMT-' + String(Math.floor(1000 + Math.random() * 9000));
     var lines = cart.map(function(c){ return '<li>'+c.q+' × '+byId[c.id].name+' ('+c.size+')</li>'; }).join('');
     body.innerHTML = '<div class="mx-done"><p class="mx-kick">Pre-order placed</p><h4>See you in '+esc(stop[0])+', '+esc(n.split(' ')[0])+'.</h4>'
       + '<span class="mx-num">Order '+num+'</span><ul style="font:600 15px/1.8 Inter,sans-serif;color:#fff;padding-left:18px">'+lines+'</ul>'
-      + '<p>Pick it up at the merch table on '+esc(stop[1])+'. Bring this order number.</p>'
+      + '<p>Pick it up at the merch table in '+esc(stop[0])+' on '+esc(stop[1])+'. Bring this order number. Orders are not shipped.</p>'
       + '<p class="mx-fine">Concept site: orders are not sent anywhere yet.</p></div>';
     cart = []; update();
   }
