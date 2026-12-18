@@ -28,5 +28,5 @@ Contact: Jonathan Weiss, JAW DROP Productions, weissj1010@gmail.com, 262.490.058
 
 ## Merch pre-orders
 - Three items: Pancake Pocket Tee (front and back views), MURPH Photo Tee, MURPH Hoodie.
-- Wisconsin pickup only. A gold banner says so, checkout requires a Wisconsin ZIP (53001 to 54990) and a checkbox confirming in-person pickup at a Wisconsin show. Nothing ships.
+- Anyone can order, from any state. Pickup is only at a Wisconsin tour show: the gold banner says so, checkout makes buyers tap the show (city, date, venue) where they'll pick up, and a checkbox confirms in-person pickup. Nothing ships.
 - Still needed: prices (PRICE list in index.html) and a real checkout connection.
